@@ -42,17 +42,20 @@ window.onscroll = () => {
 
 /*================= scroll reveal =================*/
 //   reset: true,
-  window.onload = function() {
+window.onload = function () {
   ScrollReveal({
     distance: "80px",
     duration: 2000,
     delay: 200,
   });
 
-  ScrollReveal().reveal('.home-content, .heading', { origin: 'top' });
-  ScrollReveal().reveal('.home-img, .services-container, .portfolio-box, .contact form', { origin: 'bottom' });
-  ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left' });
-  ScrollReveal().reveal('.home-content p, .about-content', { origin: 'right' });
+  ScrollReveal().reveal(".home-content, .heading", { origin: "top" });
+  ScrollReveal().reveal(
+    ".home-img, .services-container, .portfolio-box, .contact form",
+    { origin: "bottom" }
+  );
+  ScrollReveal().reveal(".home-content h1, .about-img", { origin: "left" });
+  ScrollReveal().reveal(".home-content p, .about-content", { origin: "right" });
 };
 
 /*================= CONTACT FORM BACKEND SEND =================*/
@@ -73,12 +76,14 @@ contactForm.addEventListener("submit", async function (e) {
   console.log("Sending Data:", formData); // Debug: check in console
 
   try {
-    const res = await fetch("http://localhost:5000/submit-form", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
-    });
-
+    const res = await fetch(
+      "https://portfoliovarsha.onrender.com/submit-form",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      }
+    );
     const data = await res.json();
     alert(data.message);
   } catch (err) {

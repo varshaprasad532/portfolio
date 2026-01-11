@@ -1,0 +1,12 @@
+for backend cmd run in terminal
+
+cd backend
+npm init -y
+npm install express
+npm install --save-dev nodemon
+
+"scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+}
+npm run dev
